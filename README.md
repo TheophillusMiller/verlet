@@ -3,7 +3,7 @@
 **A Zod-validated Scene DSL and deterministic React Three Fiber runtime for AI-driven 3D physics and math.**
 
 <!-- TODO: Drop GitHub drag-and-drop demo video URL here -->
-> **Live Demo:** `[https://verlet-swart.vercel.app]`
+> **Live Demo:** (https://verlet-swart.vercel.app)
 
 Verlet compiles natural-language physics and multivariable calculus prompts into a strict, discriminated-union `SceneDSL` via Vercel AI SDK typed tool-calling, repairs any schema mismatch with a single targeted Zod feedback retry, and renders exact mathematical simulations in React Three Fiber with GSAP camera choreography.
 
