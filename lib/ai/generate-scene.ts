@@ -8,6 +8,7 @@ import {
 } from "ai";
 import { createGoogleGenerativeAI, google } from "@ai-sdk/google";
 import { createVertex } from "@ai-sdk/google-vertex";
+import { formatZodErrorForLLM, isRateLimitError } from "ai-zod-repair";
 import { z } from "zod";
 import {
   SceneDSLSchema,
@@ -313,18 +314,12 @@ function mapToolCallToSceneCandidate(
   }
 }
 
-function isRateLimitError(error: unknown): boolean {
-  if (APICallError.isInstance(error)) {
-    if (error.statusCode === 429) return true;
-  }
-  const msg = error instanceof Error ? error.message : String(error);
-  return /\b429\b|rate.?limit|quota|RESOURCE_EXHAUSTED/i.test(msg);
-}
-
 function isRetryableProviderError(error: unknown): boolean {
+  if (isRateLimitError(error)) {
+    return true;
+  }
   if (APICallError.isInstance(error)) {
     if (
-      error.statusCode === 429 ||
       (error.statusCode !== undefined && error.statusCode >= 500) ||
       error.isRetryable
     ) {
@@ -332,7 +327,7 @@ function isRetryableProviderError(error: unknown): boolean {
     }
   }
   const msg = error instanceof Error ? error.message : String(error);
-  return /\b(429|500|502|503|504)\b|rate.?limit|quota|RESOURCE_EXHAUSTED|overloaded|unavailable|timeout|fetch failed|ECONNRESET/i.test(
+  return /\b(500|502|503|504)\b|overloaded|unavailable|timeout|fetch failed|ECONNRESET/i.test(
     msg
   );
 }
@@ -383,7 +378,7 @@ async function runSingleAttempt(params: {
     if (!parsed.success) {
       return {
         ok: false,
-        issueSummary: JSON.stringify(parsed.error.issues, null, 2),
+        issueSummary: formatZodErrorForLLM(parsed.error),
       };
     }
 
@@ -398,9 +393,13 @@ async function runSingleAttempt(params: {
       NoSuchToolError.isInstance(error) ||
       ToolChoiceViolationError.isInstance(error)
     ) {
+      const issueSummary =
+        InvalidToolInputError.isInstance(error) && error.cause instanceof z.ZodError
+          ? formatZodErrorForLLM(error.cause)
+          : `${error.name}: ${error.message}`;
       return {
         ok: false,
-        issueSummary: `${error.name}: ${error.message}`,
+        issueSummary,
       };
     }
     throw error;

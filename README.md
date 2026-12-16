@@ -25,6 +25,7 @@ flowchart LR
 ```
 
 - **Pure Three.js 3D Sprite Annotations ([`r3f-canvas-badge`](https://www.npmjs.com/package/r3f-canvas-badge))**: All in-scene physics and math labels (`APEX`, `RANGE`, vector coordinates, `AREA`, `θ`, `∇f`, and `+X`/`+Y`/`+Z` axes) are rendered as zero-DOM, HiDPI `THREE.CanvasTexture` sprites via `r3f-canvas-badge` (`<CanvasBadge />`), avoiding CSS/DOM overlay jitter during GSAP camera sweeps and React 19 unmount edge cases.
+- **Zod Repair & Rate-Limit Failover ([`ai-zod-repair`](https://www.npmjs.com/package/ai-zod-repair))**: Compact Zod validation feedback (`formatZodErrorForLLM`) and HTTP `429` / `RESOURCE_EXHAUSTED` provider failover detection (`isRateLimitError`) are powered by `ai-zod-repair`, keeping Verlet's multi-tool dispatch (`render_projectile`, `render_vector_cross`, `render_surface_graph`) concise and resilient.
 
 ---
 
