@@ -4,7 +4,7 @@
 
 <!-- TODO: Drop GitHub drag-and-drop demo video URL here -->
 > **Live Demo:** (https://verlet-swart.vercel.app)
-(https://github.com/user-attachments/assets/2eef448f-f887-4307-b499-0254180421a8)
+https://github.com/user-attachments/assets/2eef448f-f887-4307-b499-0254180421a8
 
 Verlet compiles natural-language physics and multivariable calculus prompts into a strict, discriminated-union `SceneDSL` via Vercel AI SDK typed tool-calling, repairs any schema mismatch with a single targeted Zod feedback retry, and renders exact mathematical simulations in React Three Fiber with GSAP camera choreography.
 
