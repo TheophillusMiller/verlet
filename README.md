@@ -24,6 +24,8 @@ flowchart LR
     R --> E3["SurfaceGraphEngine"]
 ```
 
+- **Pure Three.js 3D Sprite Annotations ([`r3f-canvas-badge`](https://www.npmjs.com/package/r3f-canvas-badge))**: All in-scene physics and math labels (`APEX`, `RANGE`, vector coordinates, `AREA`, `θ`, `∇f`, and `+X`/`+Y`/`+Z` axes) are rendered as zero-DOM, HiDPI `THREE.CanvasTexture` sprites via `r3f-canvas-badge` (`<CanvasBadge />`), avoiding CSS/DOM overlay jitter during GSAP camera sweeps and React 19 unmount edge cases.
+
 ---
 
 ## 15-Line Reusable Primitive Quickstart
